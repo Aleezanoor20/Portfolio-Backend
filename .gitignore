@@ -480,3 +480,9 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+# Test and coverage output
+Backend.Tests/bin/
+Backend.Tests/obj/
+Backend.Tests/TestResults/
+coveragereport/
+coveragereport-filtered/
