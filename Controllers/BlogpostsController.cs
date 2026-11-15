@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/blogposts")]
@@ -36,6 +37,7 @@ public class BlogpostsController : ControllerBase
 
     // CREATE blogpost
     [HttpPost]
+    [Authorize(Policy = "CanEditContent")]
     public async Task<ActionResult<BlogpostDto>> Create(CreateBlogpostDto dto)
     {
         var blogpost = await _blogpostService.CreateAsync(dto);
@@ -45,6 +47,7 @@ public class BlogpostsController : ControllerBase
 
     // UPDATE blogpost
     [HttpPut("{id}")]
+    [Authorize(Policy = "CanEditContent")]
     public async Task<ActionResult<BlogpostDto>> Update(int id, UpdateBlogpostDto dto)
     {
         var blogpost = await _blogpostService.UpdateAsync(id, dto);
@@ -59,6 +62,7 @@ public class BlogpostsController : ControllerBase
 
     // DELETE blogpost
     [HttpDelete("{id}")]
+    [Authorize(Policy = "CanEditContent")]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _blogpostService.DeleteAsync(id);

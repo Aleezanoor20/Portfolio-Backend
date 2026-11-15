@@ -5,3 +5,4 @@ public class Blogpost
     public string Inhoud { get; set; }
     public DateTime Publicatiedatum { get; set; }
 }
+

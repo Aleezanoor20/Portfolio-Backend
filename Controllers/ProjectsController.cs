@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 [ApiController]
 [Route("api/projects")]
@@ -36,6 +37,7 @@ public class ProjectsController : ControllerBase
 
     // CREATE project
     [HttpPost]
+    [Authorize(Policy = "CanEditContent")]
     public async Task<ActionResult<ProjectDto>> Create(CreateProjectDto dto)
     {
         var project = await _projectService.CreateAsync(dto);
@@ -45,6 +47,7 @@ public class ProjectsController : ControllerBase
 
     // UPDATE project
     [HttpPut("{id}")]
+    [Authorize(Policy = "CanEditContent")]
     public async Task<ActionResult<ProjectDto>> Update(int id, UpdateProjectDto dto)
     {
         var project = await _projectService.UpdateAsync(id, dto);
@@ -59,6 +62,7 @@ public class ProjectsController : ControllerBase
 
     // DELETE project
     [HttpDelete("{id}")]
+    [Authorize(Policy = "CanEditContent")]
     public async Task<IActionResult> Delete(int id)
     {
         var deleted = await _projectService.DeleteAsync(id);
