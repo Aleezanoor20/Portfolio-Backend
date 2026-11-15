@@ -136,3 +136,17 @@ Voor een Admin wordt dezelfde werkwijze gebruikt, maar met de rol `Admin`.
 Na het toevoegen of wijzigen van een rol moet de gebruiker opnieuw inloggen, zodat de nieuwe rol wordt meegenomen in de authenticatie.
 
 Er worden geen wachtwoorden of andere geheime gegevens in de repository opgeslagen.
+
+## Tests uitvoeren
+
+De geautomatiseerde tests staan in het aparte xUnit-testproject `Backend.Tests`.
+
+De tests kunnen vanuit de hoofdmap van de solution worden uitgevoerd met:
+
+```bash
+dotnet test
+```
+
+De tests controleren de CRUD-routes voor projecten en blogposts en de registratie- en loginfunctionaliteit via HTTP.
+
+Voor de tests wordt een aparte InMemory-database gebruikt, zodat de testgegevens gescheiden blijven van de gewone `PortfolioDb`-database.
