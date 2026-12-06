@@ -81,7 +81,7 @@ using (var scope = app.Services.CreateScope())
     var userManager =
         scope.ServiceProvider.GetRequiredService<UserManager<User>>();
 
-    var user = await userManager.FindByEmailAsync("azuretest@gmail.com");
+    var user = await userManager.FindByEmailAsync("editortestaccount@gmail.com");
 
     if (user != null && !await userManager.IsInRoleAsync(user, "Editor"))
     {
