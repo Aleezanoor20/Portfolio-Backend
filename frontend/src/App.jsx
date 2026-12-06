@@ -50,7 +50,7 @@ export default function App() {
   <Route path="/" element={<Navigate to="/projects" replace />} />
 </Routes>
 
-      <footer>WPFW</footer>
+      <footer>WPFW – Opdracht 6 – Aleeza Noor</footer>
     </>
   )
 } 
