@@ -38,14 +38,32 @@ builder.Services.AddScoped<BlogpostService>();
 
 var app = builder.Build();
 
-// Create roles
+// Create roles and promote test accounts
 using (var scope = app.Services.CreateScope())
 {
     var roleManager =
         scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
     await RoleSeeder.SeedRolesAsync(roleManager);
+
+    var userManager =
+        scope.ServiceProvider.GetRequiredService<UserManager<User>>();
+
+    var user = await userManager.FindByEmailAsync("testemail@gmail.com");
+
+    if (user != null && !await userManager.IsInRoleAsync(user, "Editor"))
+    {
+        await userManager.AddToRoleAsync(user, "Editor");
+    }
+
+    var adminUser = await userManager.FindByEmailAsync("admintest@gmail.com");
+
+    if (adminUser != null && !await userManager.IsInRoleAsync(adminUser, "Admin"))
+    {
+        await userManager.AddToRoleAsync(adminUser, "Admin");
+    }
 }
+
 
 // Swagger
 app.UseSwagger();

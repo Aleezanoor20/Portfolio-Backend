@@ -43,6 +43,22 @@ namespace Backend.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Blogposts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Inhoud = "My experience learning programming and developing my skills as an HBO-ICT student. During my studies, I have worked with Java, object-oriented programming and web development.",
+                            Publicatiedatum = new DateTime(2026, 11, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Titel = "My Coding Journey"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Inhoud = "Drawing is one of my hobbies and gives me a way to express my creativity outside of programming.",
+                            Publicatiedatum = new DateTime(2026, 11, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Titel = "Drawing & Creativity"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -208,6 +224,26 @@ namespace Backend.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Projects");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Beschrijving = "A portfolio website created during my HBO-ICT studies.",
+                            Categorie = "Web Development",
+                            Datum = new DateTime(2026, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            GitHubUrl = "https://github.com/",
+                            Titel = "Portfolio Website"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Beschrijving = "A project for managing activities, locations and event sessions.",
+                            Categorie = "Software Development",
+                            Datum = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            GitHubUrl = "https://github.com/",
+                            Titel = "Campus EventDesk"
+                        });
                 });
 
             modelBuilder.Entity("User", b =>

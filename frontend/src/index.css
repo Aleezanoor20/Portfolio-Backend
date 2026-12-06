@@ -1,0 +1,322 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #202124;
+  background: #f6f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f6f6f8;
+  color: #202124;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+
+header {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid #dddddf;
+}
+
+header h1 {
+  margin: 0;
+
+  color: #18181b;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  color: #606064;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: #5d3fd3;
+}
+
+nav span {
+  color: #77777c;
+  font-size: 13px;
+}
+
+/* MAIN CONTENT */
+
+main {
+  width: 90%;
+  max-width: 1200px;
+  margin: 60px auto;
+  flex: 1;
+}
+
+main > h2 {
+  margin: 0 0 38px;
+
+  color: #18181b;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+/* CARDS */
+
+.kaart {
+  display: inline-block;
+  vertical-align: top;
+
+  width: calc(50% - 12px);
+  min-height: 220px;
+
+  margin: 0 18px 22px 0;
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e1e5;
+  border-radius: 10px;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.kaart:nth-of-type(even) {
+  margin-right: 0;
+}
+
+.kaart:hover {
+  transform: translateY(-3px);
+  border-color: #c9c4dd;
+
+  box-shadow: 0 10px 30px rgba(30, 30, 40, 0.07);
+}
+
+.kaart h2 {
+  margin: 0 0 13px;
+
+  color: #202124;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.kaart p {
+  margin: 0 0 20px;
+
+  color: #6b6b70;
+  line-height: 1.65;
+}
+
+.kaart a {
+  color: #5d3fd3;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.kaart a::after {
+  content: " →";
+}
+
+.kaart a:hover {
+  text-decoration: underline;
+}
+
+/* BUTTONS */
+
+button {
+  margin: 9px 8px 9px 0;
+  padding: 10px 17px;
+
+  border: 1px solid #202124;
+  border-radius: 6px;
+
+  background: #202124;
+  color: #ffffff;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+button:hover {
+  background: #5d3fd3;
+  border-color: #5d3fd3;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+nav button {
+  margin: 0;
+  padding: 8px 14px;
+}
+
+/* FORMS */
+
+form {
+  max-width: 680px;
+
+  margin: 28px 0 45px;
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e1e1e5;
+  border-radius: 10px;
+}
+
+label {
+  display: block;
+
+  margin-bottom: 21px;
+
+  color: #444449;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  display: block;
+
+  width: 100%;
+
+  margin-top: 8px;
+  padding: 12px 13px;
+
+  border: 1px solid #d5d5da;
+  border-radius: 6px;
+
+  background: #fafafa;
+  color: #202124;
+
+  font: inherit;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+
+  border-color: #5d3fd3;
+
+  box-shadow: 0 0 0 3px rgba(93, 63, 211, 0.1);
+}
+
+/* DETAIL PAGE LINKS */
+
+main > a {
+  color: #5d3fd3;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+main > a:hover {
+  text-decoration: underline;
+}
+
+/* NORMAL TEXT */
+
+main > p {
+  color: #68686d;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 25px 0;
+
+  border-top: 1px solid #dddddf;
+
+  color: #85858a;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  main {
+    margin: 40px auto;
+  }
+
+  main > h2 {
+    font-size: 36px;
+  }
+
+  .kaart {
+    display: block;
+
+    width: 100%;
+
+    margin: 0 0 18px;
+  }
+
+  form {
+    padding: 20px;
+  }
+}
