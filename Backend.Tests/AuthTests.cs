@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -21,7 +20,8 @@ public class AuthTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             registerDto
         );
@@ -58,10 +58,13 @@ public class AuthTests
             Password = password
         };
 
-        await client.PostAsJsonAsync(
+        var registerResponse = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             registerDto
         );
+
+        Assert.Equal(HttpStatusCode.OK, registerResponse.StatusCode);
 
         var loginDto = new LoginDto
         {
@@ -70,7 +73,8 @@ public class AuthTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             loginDto
         );
@@ -80,40 +84,44 @@ public class AuthTests
     }
 
     [Fact]
-public async Task Login_InvalidPassword_ReturnsUnauthorized()
-{
-    // Arrange
-    using var factory = new CustomWebApplicationFactory();
-    var client = factory.CreateClient();
+    public async Task Login_InvalidPassword_ReturnsUnauthorized()
+    {
+        // Arrange
+        using var factory = new CustomWebApplicationFactory();
+        var client = factory.CreateClient();
 
-    var email = $"invalid-login-{Guid.NewGuid()}@test.com";
-    var correctPassword = "Test123!";
+        var email = $"invalid-login-{Guid.NewGuid()}@test.com";
+        var correctPassword = "Test123!";
 
-    await client.PostAsJsonAsync(
-        "/api/Auth/register",
-        new RegisterDto
+        var registerResponse = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
+            "/api/Auth/register",
+            new RegisterDto
+            {
+                Email = email,
+                Password = correctPassword
+            }
+        );
+
+        Assert.Equal(HttpStatusCode.OK, registerResponse.StatusCode);
+
+        var loginDto = new LoginDto
         {
             Email = email,
-            Password = correctPassword
-        }
-    );
+            Password = "WrongPassword123!"
+        };
 
-    var loginDto = new LoginDto
-    {
-        Email = email,
-        Password = "WrongPassword123!"
-    };
+        // Act
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
+            "/api/Auth/login",
+            loginDto
+        );
 
-    // Act
-    var response = await client.PostAsJsonAsync(
-        "/api/Auth/login",
-        loginDto
-    );
-
-    // Assert
-    Assert.Equal(
-        HttpStatusCode.Unauthorized,
-        response.StatusCode
-    );
-}
+        // Assert
+        Assert.Equal(
+            HttpStatusCode.Unauthorized,
+            response.StatusCode
+        );
+    }
 }

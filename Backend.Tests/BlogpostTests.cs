@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -69,7 +68,8 @@ public class BlogpostTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/blogposts",
             blogpost
         );
@@ -91,7 +91,8 @@ public class BlogpostTests
         var email = $"gast-blog-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -100,7 +101,8 @@ public class BlogpostTests
             }
         );
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -116,7 +118,8 @@ public class BlogpostTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/blogposts",
             blogpost
         );
@@ -138,7 +141,8 @@ public class BlogpostTests
         var email = $"editor-blog-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -160,7 +164,8 @@ public class BlogpostTests
         }
 
         // Login after role change
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -176,7 +181,8 @@ public class BlogpostTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/blogposts",
             blogpost
         );
@@ -198,7 +204,8 @@ public class BlogpostTests
         var email = $"admin-blog-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -220,7 +227,8 @@ public class BlogpostTests
         }
 
         // Login after role change
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -236,7 +244,8 @@ public class BlogpostTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/blogposts",
             blogpost
         );
@@ -258,7 +267,8 @@ public class BlogpostTests
         var email = $"editor-update-blog-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -296,7 +306,8 @@ public class BlogpostTests
         }
 
         // Login after role change
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -312,7 +323,8 @@ public class BlogpostTests
         };
 
         // Act
-        var response = await client.PutAsJsonAsync(
+        var response = await CsrfTestHelper.PutAsJsonWithCsrfAsync(
+            client,
             $"/api/blogposts/{blogpostId}",
             updateDto
         );
@@ -331,7 +343,8 @@ public class BlogpostTests
         var email = $"admin-delete-blog-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -369,7 +382,8 @@ public class BlogpostTests
         }
 
         // Login after role change
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -379,7 +393,8 @@ public class BlogpostTests
         );
 
         // Act
-        var response = await client.DeleteAsync(
+        var response = await CsrfTestHelper.DeleteWithCsrfAsync(
+            client,
             $"/api/blogposts/{blogpostId}"
         );
 

@@ -6,7 +6,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddOpenApi();
-builder.Services.AddControllers();
+
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add(
+        new Microsoft.AspNetCore.Mvc.AutoValidateAntiforgeryTokenAttribute());
+});
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+});
+
 builder.Services.AddSwaggerGen();
 
 // Database
@@ -29,6 +40,15 @@ builder.Services.AddIdentityApiEndpoints<User>()
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<PortfolioDbContext>();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SecurePolicy = builder.Environment.IsProduction()
+        ? CookieSecurePolicy.Always
+        : CookieSecurePolicy.SameAsRequest;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
+
 // Authorization
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("CanEditContent", policy =>
@@ -38,6 +58,7 @@ builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<BlogpostService>();
 
 var app = builder.Build();
+
 var forwardedHeadersOptions = new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor |
@@ -60,7 +81,8 @@ using (var scope = app.Services.CreateScope())
     var userManager =
         scope.ServiceProvider.GetRequiredService<UserManager<User>>();
 
-var user = await userManager.FindByEmailAsync("azuretest@gmail.com");
+    var user = await userManager.FindByEmailAsync("azuretest@gmail.com");
+
     if (user != null && !await userManager.IsInRoleAsync(user, "Editor"))
     {
         await userManager.AddToRoleAsync(user, "Editor");
@@ -73,7 +95,6 @@ var user = await userManager.FindByEmailAsync("azuretest@gmail.com");
         await userManager.AddToRoleAsync(adminUser, "Admin");
     }
 }
-
 
 // Swagger
 app.UseSwagger();
@@ -91,6 +112,22 @@ app.UseRouting();
 
 app.UseAuthentication();
 app.UseAuthorization();
+
+// CSRF token endpoint
+app.MapGet(
+    "/api/csrf-token",
+    (
+        HttpContext context,
+        Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery
+    ) =>
+    {
+        var tokens = antiforgery.GetAndStoreTokens(context);
+
+        return Results.Ok(new
+        {
+            token = tokens.RequestToken
+        });
+    });
 
 app.MapControllers();
 

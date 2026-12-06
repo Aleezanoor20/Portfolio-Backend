@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -35,7 +34,8 @@ public class ProjectTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/projects",
             project
         );
@@ -57,7 +57,8 @@ public class ProjectTests
         var email = $"gast-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -66,7 +67,8 @@ public class ProjectTests
             }
         );
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -84,7 +86,8 @@ public class ProjectTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/projects",
             project
         );
@@ -106,7 +109,8 @@ public class ProjectTests
         var email = $"editor-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -127,7 +131,8 @@ public class ProjectTests
             await userManager.AddToRoleAsync(user!, "Editor");
         }
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -145,7 +150,8 @@ public class ProjectTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/projects",
             project
         );
@@ -179,7 +185,8 @@ public class ProjectTests
         var email = $"admin-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -200,7 +207,8 @@ public class ProjectTests
             await userManager.AddToRoleAsync(user!, "Admin");
         }
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -218,7 +226,8 @@ public class ProjectTests
         };
 
         // Act
-        var response = await client.PostAsJsonAsync(
+        var response = await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/projects",
             project
         );
@@ -299,7 +308,8 @@ public class ProjectTests
         var email = $"editor-update-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -338,7 +348,8 @@ public class ProjectTests
             projectId = project.Id;
         }
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -356,7 +367,8 @@ public class ProjectTests
         };
 
         // Act
-        var response = await client.PutAsJsonAsync(
+        var response = await CsrfTestHelper.PutAsJsonWithCsrfAsync(
+            client,
             $"/api/projects/{projectId}",
             updateDto
         );
@@ -403,7 +415,8 @@ public class ProjectTests
         var email = $"admin-delete-{Guid.NewGuid()}@test.com";
         var password = "Test123!";
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/register",
             new RegisterDto
             {
@@ -442,7 +455,8 @@ public class ProjectTests
             projectId = project.Id;
         }
 
-        await client.PostAsJsonAsync(
+        await CsrfTestHelper.PostAsJsonWithCsrfAsync(
+            client,
             "/api/Auth/login",
             new LoginDto
             {
@@ -452,7 +466,8 @@ public class ProjectTests
         );
 
         // Act
-        var response = await client.DeleteAsync(
+        var response = await CsrfTestHelper.DeleteWithCsrfAsync(
+            client,
             $"/api/projects/{projectId}"
         );
 
