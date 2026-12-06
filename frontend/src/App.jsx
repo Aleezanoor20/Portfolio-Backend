@@ -14,7 +14,7 @@ export default function App() {
   return (
     <>
       <header>
-  <h1>Portfolio</h1>
+  <h1>Aleeza Noor</h1>
 
   <nav>
     <Link to="/projects">Projecten</Link>
