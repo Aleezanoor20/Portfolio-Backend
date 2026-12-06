@@ -72,7 +72,7 @@ Tijdens development wordt hiervoor de Vite proxy gebruikt. Requests vanuit React
 http://localhost:5232
 ```
 
-De API-aanroepen zijn gescheiden van de React-componenten en staan in de map:
+De API-aanroepen zijn gescheiden van de React-componenten en staan in:
 
 ```text
 frontend/src/api
@@ -95,6 +95,10 @@ Bij het starten van de backend worden de benodigde rollen aangemaakt als deze no
 De backend controleert schrijfoperaties met autorisatie. Alleen gebruikers met de rol **Editor** of **Admin** mogen projecten en blogposts toevoegen, wijzigen of verwijderen.
 
 Hierdoor wordt de autorisatie niet alleen in React gecontroleerd, maar ook door de API zelf.
+
+## Cookies en CSRF bij deployment
+
+De applicatie gebruikt lokaal ASP.NET Core Identity-cookies voor authenticatie. Bij een latere deployment moeten de cookie-instellingen worden afgestemd op HTTPS en de gebruikte frontend- en backenddomeinen. Daarnaast moet bij beveiligde schrijfacties rekening worden gehouden met CSRF-bescherming wanneer authenticatie via cookies wordt gebruikt.
 
 ## Functionaliteiten
 
@@ -125,8 +129,8 @@ dotnet test
 Laatste resultaat:
 
 ```text
-Test summary: total: 20, failed: 0, succeeded: 20, skipped: 0, duration: 5.3s
-Build succeeded with 8 warning(s) in 11.8s
+Test summary: total: 20, failed: 0, succeeded: 20, skipped: 0, duration: 5.2s
+Build succeeded with 36 warning(s) in 12.5s
 ```
 
 Alle 20 bestaande backendtests slagen.
@@ -144,12 +148,12 @@ Laatste resultaat:
 ```text
 vite v8.4.1 building client environment for production...
 ✓ 38 modules transformed.
+computing gzip size...
+dist/index.html                   0.45 kB │ gzip: 0.29 kB
+dist/assets/index-Cbjp1Jjt.css    2.85 kB │ gzip: 1.06 kB
+dist/assets/index-poVtZCjf.js   268.99 kB │ gzip: 84.34 kB
 
-dist/index.html                   0.45 kB
-dist/assets/index-Cbjp1Jjt.css    2.85 kB
-dist/assets/index-B_oJtShW.js   268.98 kB
-
-✓ built in 386ms
+✓ built in 193ms
 ```
 
 De React-productiebuild wordt succesvol uitgevoerd.
