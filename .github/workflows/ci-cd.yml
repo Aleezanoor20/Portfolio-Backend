@@ -64,6 +64,11 @@ jobs:
       - name: Aanmelden bij Azure Container Registry
         run: az acr login --name "${{ vars.ACR_NAME }}"
 
+      - name: ACR login server ophalen
+        run: |
+          ACR_LOGIN_SERVER=$(az acr show --name "${{ vars.ACR_NAME }}" --query loginServer -o tsv)
+          echo "ACR_LOGIN_SERVER=$ACR_LOGIN_SERVER" >> "$GITHUB_ENV"
+
       - uses: docker/setup-buildx-action@v4
 
       - name: API-image bouwen en publiceren
@@ -73,7 +78,7 @@ jobs:
           file: Dockerfile
           push: true
           platforms: linux/amd64
-          tags: ${{ vars.ACR_LOGIN_SERVER }}/portfolio-api:${{ github.sha }}
+          tags: ${{ env.ACR_LOGIN_SERVER }}/portfolio-api:${{ github.sha }}
 
       - name: Frontend-image bouwen en publiceren
         uses: docker/build-push-action@v7
@@ -82,14 +87,14 @@ jobs:
           file: ./frontend/Dockerfile
           push: true
           platforms: linux/amd64
-          tags: ${{ vars.ACR_LOGIN_SERVER }}/portfolio-web:${{ github.sha }}
+          tags: ${{ env.ACR_LOGIN_SERVER }}/portfolio-web:${{ github.sha }}
 
       - name: Nieuwe API-versie publiceren
         run: |
           az containerapp update \
             --resource-group "${{ vars.RESOURCE_GROUP }}" \
             --name "${{ vars.API_APP }}" \
-            --image "${{ vars.ACR_LOGIN_SERVER }}/portfolio-api:${{ github.sha }}" \
+            --image "${{ env.ACR_LOGIN_SERVER }}/portfolio-api:${{ github.sha }}" \
             --output none
 
       - name: Nieuwe frontend-versie publiceren
@@ -97,7 +102,7 @@ jobs:
           az containerapp update \
             --resource-group "${{ vars.RESOURCE_GROUP }}" \
             --name "${{ vars.WEB_APP }}" \
-            --image "${{ vars.ACR_LOGIN_SERVER }}/portfolio-web:${{ github.sha }}" \
+            --image "${{ env.ACR_LOGIN_SERVER }}/portfolio-web:${{ github.sha }}" \
             --set-env-vars "API_ORIGIN=https://portfolio-api.bluewater-900c2d59.francecentral.azurecontainerapps.io" \
             --output none
 
